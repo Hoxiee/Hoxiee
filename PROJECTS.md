@@ -4,7 +4,7 @@
 
 ## RainClash
 
-A proxy client for Android, Windows, macOS and Linux. [App website](https://rainclash.app) · [Stable releases](https://github.com/Hoxiee/RainClash/releases)
+A proxy client for Android, Windows, macOS and Linux. It uses a Flutter UI, a mihomo-based Go core and Rust helpers for platform integration. The app includes routing, diagnostics and subscription management. [App website](https://rainclash.app) · [Stable releases](https://github.com/Hoxiee/RainClash/releases)
 
 | Repository | What you’ll find |
 | --- | --- |
@@ -14,7 +14,7 @@ A proxy client for Android, Windows, macOS and Linux. [App website](https://rain
 
 ## Rook
 
-A local-first launcher and mod manager. [Releases](https://github.com/rookstudio/rook/releases) · [Support status](https://github.com/rookstudio/rook/blob/main/STATUS.md) · [Support by game](https://github.com/rookstudio/rook/blob/main/docs/support-matrix.md)
+A local-first game launcher and mod manager with profiles, accounts and multiplayer. Game integrations ship as modules or data packs. [RookStudio](https://github.com/rookstudio) · [Releases](https://github.com/rookstudio/rook/releases) · [Support status](https://github.com/rookstudio/rook/blob/main/STATUS.md) · [Support by game](https://github.com/rookstudio/rook/blob/main/docs/support-matrix.md)
 
 | Repository | What you’ll find |
 | --- | --- |
@@ -30,7 +30,7 @@ A local-first launcher and mod manager. [Releases](https://github.com/rookstudio
 | Project | What you’ll find |
 | --- | --- |
 | [Respect.CommandLine](https://github.com/Hoxiee/Respect.CommandLine) | .NET CLI library with command routing, structured output and shell completion. [Parser](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/src/Respect.CommandLine/Parsing/ArgumentParser.cs) · [Conformance tests](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/tests/Respect.CommandLine.Conformance.Tests/Robustness.cs) |
-| [yaptt](https://github.com/Hoxiee/yaptt) | System-wide push-to-talk for Wayland, with a settings app and Waybar integration. [Releases](https://github.com/Hoxiee/yaptt/releases) |
+| [yaptt](https://github.com/Hoxiee/yaptt) | System-wide push-to-talk for Wayland, with a settings app and Waybar integration. The move to one executable kept existing Waybar configs working. [v0.4.0](https://github.com/Hoxiee/yaptt/releases/tag/v0.4.0) |
 | [Yasb Fluent Onyx Theme](https://github.com/Hoxiee/Yasb-Fluent-Onyx-Theme) | Dark Fluent theme for the Windows status bar |
 
 ## Earlier projects
@@ -43,3 +43,7 @@ A local-first launcher and mod manager. [Releases](https://github.com/rookstudio
 | [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) · [Ni-Extensions](https://github.com/Hoxiee/Ni-Extensions) · [Ni-PlayerPrefs](https://github.com/Hoxiee/Ni-PlayerPrefs) | Shared C# and Unity utilities, including memory helpers and persistence |
 | [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) | Unity PlayerLoop scheduler (archived) |
 | [NanoTween](https://github.com/Hoxiee/NanoTween) | Generic tweening library with optional pooling |
+
+## Stack
+
+<img src="https://skillicons.dev/icons?i=cs,dotnet,flutter,dart,kotlin,go,rust,vue,ts,js,docker,postgres,nginx,unity,linux,git&perline=8" alt="C#, .NET, Flutter, Dart, Kotlin, Go, Rust, Vue, TypeScript, JavaScript, Docker, PostgreSQL, Nginx, Unity, Linux, Git" />

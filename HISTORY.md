@@ -19,3 +19,7 @@ In Anow I moved mod and character definitions into files a loader could read, so
 ## 2015–2021 · Early experiments
 
 I started with Minecraft modpacks, Python bots, Linux and experiments in assembly and systems languages. Later I worked on Unity games and took part in a game jam. This period is based on my own account. The dated public examples above start in 2022.
+
+## GitHub activity
+
+<img height="180" src="https://streak-stats.demolab.com?user=Hoxiee&theme=tokyonight&hide_border=true&background=00000000" alt="GitHub Streak" />

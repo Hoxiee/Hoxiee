@@ -1,57 +1,43 @@
-# Selected engineering case studies
+# Engineering decisions
 
-[Back to profile](README.md) · [Project index](PROJECTS.md)
+[Back to profile](README.md) · [Project index](PROJECTS.md) · [Development process](DEVELOPMENT.md)
 
-These are selected design and implementation examples, not claims of an independent audit or production-grade guarantees. Follow the linked code, tests, commits and current status to evaluate each claim. The examples describe project work under my technical direction, including AI-assisted implementation.
+## RainClash keeps a stable release line
 
-## 1. Rook — from per-game modules to declarative families
+I develop the next version on `dev` and cut maintenance branches such as `release/0.1` for hotfixes and small changes. Users can get fixes on their current version while feature work continues. A maintenance branch adds another target to review and test, so each backport needs a small enough scope to verify on that release.
 
-**Problem.** Similar Steam/Thunderstore games require overlapping loader installation, package resolution and profile operations. Maintaining a separate compiled integration per game repeats behavior and increases maintenance cost.
+On 0.1, an action button could end up outside a short dialog’s visible area. I backported a fix that kept the button visible and let the text scroll. Sizing the dialog to the available space was planned for 0.2.0. [Development branch](https://github.com/Hoxiee/RainClash/tree/dev) · [0.1 maintenance branch](https://github.com/Hoxiee/RainClash/tree/release/0.1) · [Dialog backport](https://github.com/Hoxiee/RainClash/commit/f897fa6995f1bb22bd19ca203ad0bca05ba27b4c)
 
-**Decision.** Keep game-specific behavior in compiled modules when necessary. For closed families, use a common runtime and validated JSON data selecting fixed primitives. Do not introduce a general-purpose DSL or arbitrary executable instructions in a recipe. Generate eligible game packs from a pinned upstream ecosystem snapshot, record loader versions and digests, and make drift reviewable.
+## Rook stages desktop support
 
-**Evidence.**
-- [Migration of Valheim and R.E.P.O.](https://github.com/rookstudio/rook-games/commit/14b3e682b28ff34f0d0005d1f24f87c410f05b8e): 79 additions and 9,162 deletions in `rook-games` (not a whole-workspace net reduction).
-- [Generator introduction](https://github.com/rookstudio/rook-modules/commit/dd4e8cdc2a3e1bfcada9e10e5d063f4e9eee2ea1) and [loader-family expansion](https://github.com/rookstudio/rook-modules/commit/cfcf7c1bf60fa2f807bc8e920841edd61369cdf6).
-- [SyncEngine](https://github.com/rookstudio/rook-modules/blob/ca02a34d7a751cd601a7ab6e787752ccff24d023/tools/Re.Tool.EcosystemSync/SyncEngine.cs), [generator tests](https://github.com/rookstudio/rook-modules/blob/ca02a34d7a751cd601a7ab6e787752ccff24d023/tests/Re.Tool.EcosystemSync.Tests/SyncEngineTests.cs) and [migration tests](https://github.com/rookstudio/rook-modules/blob/ca02a34d7a751cd601a7ab6e787752ccff24d023/tests/Re.Module.Recipes.Tests/MigrationParityTests.cs).
-- [Game-pack specification](https://github.com/rookstudio/rook-modules/blob/main/docs/game-packs.md) and [support matrix](https://github.com/rookstudio/rook/blob/main/docs/support-matrix.md).
+Rook’s desktop plan covers Linux, Windows and macOS. The Linux x86-64 CLI is the primary supported interface today, with release builds and automated checks. With limited time, I’m concentrating on the core workflows and will expand desktop support as the product direction stabilizes.
 
-**Result and limits.** The December 8, 2026 documentation reported 316 packs (314 generated plus two curated) in a 412-game catalog. Most generated packs were not individually live-tested. The initial recipe feature did introduce a generic [dynamic command source contract](https://github.com/rookstudio/rook-core/commit/6601790f7c79995f4c27ee82fa9ced6b939ef767); the claim is that later eligible games need no game-specific kernel changes, not that the whole feature required zero host work. Compiled integrations remain necessary outside the supported primitives.
+Every supported platform adds packaging work, live verification and platform-specific regressions. Keeping the current release focused limits how much of that work needs to be repeated as the workflows change. [Releases](https://github.com/rookstudio/rook/releases) · [Current support status](https://github.com/rookstudio/rook/blob/main/STATUS.md)
 
-## 2. Rook — recovering interrupted operations
+## ReLib brings seven repositories into one
 
-**Problem.** Game installs, updates and other operations may be interrupted by process termination. Simply restarting an operation can be unsafe when earlier effects have already occurred.
+A change to Minecraft authentication, metadata or mod handling could span separately pinned ReLib repositories. Changes across packages required matching updates in both Rook consumers, and a consumer could still build an older revision after the fix landed.
 
-**Decision.** Represent operations and recorded effects explicitly; distinguish recoverable states from effects with an uncertain result. Exercise recovery using process termination rather than relying only on normal-path unit tests.
+I moved the seven sources into one repository and kept the individual packages. CI builds and tests them from one commit, and the consumers pin one checkout. A coordinated update now has one source revision to track. [Consolidation commit](https://github.com/rookstudio/ReLib/commit/2688a5e5953ad34891b9c8042cdcb28a5f3ee164) · [Decision record](https://github.com/rookstudio/rook/blob/main/workspace/friction/ledger/FR-0015-relib-was-seven-repositories.md)
 
-**Evidence.** [Recovery.cs](https://github.com/rookstudio/rook/blob/bb1b009b943b77f07a6e3845ce4998b4ac20b088/src/Re.Kernel/Recovery.cs) · [RecoveryHarnessTests.cs](https://github.com/rookstudio/rook/blob/bb1b009b943b77f07a6e3845ce4998b4ac20b088/tests/Re.Kernel.Tests/RecoveryHarnessTests.cs) · [Architecture](https://github.com/rookstudio/rook/blob/main/docs/architecture.md).
+## Rook replaces duplicate integrations with data packs
 
-**Trade-off.** This adds complexity to the operation model. It is justified by interruption-sensitive paths, not a blanket requirement for all commands. Tests provide evidence for modeled failure scenarios, not a guarantee against every filesystem or external-service failure.
+Valheim and R.E.P.O. repeated much of the same Steam and Thunderstore loader, package and profile logic. I moved them to JSON packs that select from a fixed set of operations. Games that need behavior outside that set keep compiled integrations.
 
-## 3. Rook — contracts and distribution
+The new runtime concentrates maintenance in code shared by a game family. A runtime change can affect every pack in that family. The migration tests check that the runtime can read loader and profile data written by the old integrations. The migration removed 9,162 lines and added 79 in `rook-games`. That repository count excludes the runtime, generator and tests maintained elsewhere. Generated packs pass schema and source checks, with individual game installs still awaiting live testing as recorded in the support matrix. [Migration](https://github.com/rookstudio/rook-games/commit/14b3e682b28ff34f0d0005d1f24f87c410f05b8e) · [Compatibility tests](https://github.com/rookstudio/rook-modules/blob/ca02a34d7a751cd601a7ab6e787752ccff24d023/tests/Re.Module.Recipes.Tests/MigrationParityTests.cs) · [Pack format](https://github.com/rookstudio/rook-modules/blob/main/docs/game-packs.md) · [Support matrix](https://github.com/rookstudio/rook/blob/main/docs/support-matrix.md)
 
-**Problem.** Independently distributed modules can become incompatible with their host or be replaced by unexpected artifacts. A successful build of the host alone does not verify a usable distribution.
+## Rook checks recovery on disk
 
-**Decision.** Separate contract packages from the host, record approved API surfaces, check the host API generation at module admission, and make deliberate contract changes explicit. Use signed package and registry metadata, digest checks and withdrawal mechanisms. Record regressions and associate them with prevention checks.
+An install can stop after writing some files. Repeating every step can be unsafe if some effects already happened. Rook records operation effects so recovery can distinguish what it can resume from what needs investigation.
 
-**Evidence.** [Core contracts](https://github.com/rookstudio/rook-core) · [Host SDK](https://github.com/rookstudio/rook/blob/main/docs/module-sdk.md) · [Registry](https://github.com/rookstudio/rook-registry) · [Module trust](https://github.com/rookstudio/rook/blob/bb1b009b943b77f07a6e3845ce4998b4ac20b088/src/Re.Modules/ModuleTrust.cs) · [Friction register](https://github.com/rookstudio/rook/blob/main/workspace/friction/INDEX.md) · [Gate](https://github.com/rookstudio/rook/blob/bb1b009b943b77f07a6e3845ce4998b4ac20b088/gate.sh).
+That adds bookkeeping to operations that modify state. To check whether it earns its keep, the test harness kills a child process during file operations and restarts it on the same directory. It checks the final file contents and verifies that staging files are cleaned up. The test covers the modeled file operations. [Recovery implementation](https://github.com/rookstudio/rook/blob/bb1b009b943b77f07a6e3845ce4998b4ac20b088/src/Re.Kernel/Recovery.cs) · [Process interruption test](https://github.com/rookstudio/rook/blob/bb1b009b943b77f07a6e3845ce4998b4ac20b088/tests/Re.Kernel.Tests/RecoveryHarnessTests.cs)
 
-**Trade-off.** Cross-repository changes and version synchronization are real maintenance costs. The SDK is stabilizing, not permanently frozen. Signing controls provenance and integrity; it does not sandbox executable modules. See the [security model](https://github.com/rookstudio/rook/blob/main/docs/security.md) and [status](https://github.com/rookstudio/rook/blob/main/STATUS.md) for the actual boundaries.
+## Respect.CommandLine preserves the script interface on cancellation
 
-## 4. RainClash / rain-core — maintainable upstream adaptation
+Scripts that invoke a CLI with `--json` depend on getting a response they can parse, including when the operation is cancelled. Cancellation during command discovery could happen before the result was written. I made that path return the JSON result with a cancellation status and added a test at the application entry point. The test checks the exit code and parses stdout as a caller would. [Fix](https://github.com/Hoxiee/Respect.CommandLine/commit/592078ead1a78ce9e6d8c6fdae2446cb0abc5121) · [Application test](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/tests/Respect.CommandLine.Tests/CommandLineApplicationTests.cs#L441)
 
-**Problem.** A product needs networking behavior beyond the base upstream while retaining the ability to incorporate upstream changes and identify the origin of downstream modifications.
+## rain-core keeps downstream changes reviewable
 
-**Decision.** Maintain an explicit patch stack against a pinned mihomo base, organize patches into profiles, record provenance and exercise the relevant builds and regression tests. Keep the product and its network-core maintenance separately inspectable.
+RainClash builds on mihomo. I keep the downstream modifications as patches against a pinned revision and record their origins. A new patch needs a condition for removal, such as an upstream fix or a client feature that no longer needs it.
 
-**Evidence.** [rain-core repository](https://github.com/Hoxiee/rain-core) · [Credits](https://github.com/Hoxiee/rain-core/blob/fce67462d63e59555f4fdfb4d8f931c85d6134a6/CREDITS.md) · [Audit](https://github.com/Hoxiee/rain-core/blob/fce67462d63e59555f4fdfb4d8f931c85d6134a6/AUDIT.md) · [Core CI](https://github.com/Hoxiee/rain-core/actions) · [Client releases](https://github.com/Hoxiee/RainClash/releases).
-
-**Trade-off.** An upstream patch stack can accumulate semantic conflicts and security regressions even when it applies cleanly. Successful compilation is not proof of protocol correctness, race freedom or interoperability. Attribution distinguishes original work, adaptation and donor contributions.
-
-## 5. KDebugger and Anow — earlier roots of extensibility
-
-**Problem.** Unity runtime inspection and content creation benefit from tools and data-driven mechanisms rather than repetitive game-specific changes.
-
-**Evidence.** In Anow, the 2022 [base-content manifest](https://github.com/Hoxiee/Anow-old/blob/222ce4ecf1ab799b5b4711def8397b14e08ec2ca/Assets/Mods/Anow/modinfo.yaml) and [generic component loader](https://github.com/Hoxiee/Anow-old/blob/222ce4ecf1ab799b5b4711def8397b14e08ec2ca/Assets/Game/Scripts/Core/Mods/ComponentLoader.cs) expose a data-driven model. KDebugger's [reflection utility](https://github.com/Hoxiee/KDebugger/blob/9117751cc24ead79fe9458ff2cfeda25c2a1c7af/Assets/KDebugger/Code/Editor/Helpers/Utilities/ReflectionUtility.cs), [event bus](https://github.com/Hoxiee/KDebugger/blob/9117751cc24ead79fe9458ff2cfeda25c2a1c7af/Assets/KDebugger/Code/Runtime/Services/EventBus/Impl/BasicEventBus.cs) and [profiling code](https://github.com/Hoxiee/KDebugger/blob/9117751cc24ead79fe9458ff2cfeda25c2a1c7af/Assets/KDebugger/Code/Runtime/Services/Statistics/UnityProfiler/ProfilerStat.cs) demonstrate a later focus on developer tooling.
-
-**Limits.** These are historical implementations, with incomplete features and legacy design choices. Their significance is the dated evidence of technical interests and design evolution, not present-day production readiness.
+Updating the base means checking both whether patches still apply and whether their behavior survives the update. Changes at the app boundary also need platform-specific checks. The patch list and CI make that work reviewable on every update. [Patch maintenance rules](https://github.com/Hoxiee/rain-core#adding-a-patch) · [Credits](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md) · [Audit](https://github.com/Hoxiee/rain-core/blob/main/AUDIT.md) · [CI](https://github.com/Hoxiee/rain-core/actions)

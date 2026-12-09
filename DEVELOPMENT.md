@@ -1,31 +1,17 @@
-# Development process and attribution
+# How I work
 
 [Back to profile](README.md) · [Engineering case studies](ENGINEERING.md)
 
-## Role and ownership
+My current projects are independent open-source work. I set product direction, decide which workflows a release will support and define how to verify them. I use AI coding agents extensively for implementation, exploration, review and testing. I review the resulting changes and take responsibility for what ships. Projects that use upstream or donor code document the attribution.
 
-My current work is independent open-source engineering. I define product direction, technical boundaries, architecture decisions, acceptance criteria and release decisions. I use AI coding agents extensively for implementation, exploration, review and testing. The resulting code is project output under my responsibility, not a claim of exclusive manual authorship.
+## Scope a change before building it
 
-## Working process
+I start with the user workflow to deliver or the failure to fix. When a design adds a shared interface or another release target, I look at who will change it, what will need retesting and how much work the next update will take. I keep a change local when one workflow needs it. Repeated integration work or a costly failure can make a shared layer worth maintaining.
 
-Depending on the task, I break changes into independently reviewable areas, use agents with different review scopes, examine findings, and iterate on implementation and verification. For larger changes, I prefer explicit constraints and tests over trusting a generated answer. I use multiple models and review passes when the complexity warrants it; the exact tools and number of passes vary.
+For large changes I split the work into pieces I can review and verify independently. For release work I make the support scope explicit, including where there are build checks, automated integration tests and live verification. [Rook support matrix](https://github.com/rookstudio/rook/blob/main/docs/support-matrix.md) · [RainClash maintenance branch](https://github.com/Hoxiee/RainClash/tree/release/0.1)
 
-Public examples of the process:
+## Make verification follow the failure
 
-- [Rook architecture decisions and contract rules](https://github.com/rookstudio/rook-core/blob/main/docs/canon.md) and [ADRs](https://github.com/rookstudio/rook-core/tree/main/docs/adr).
-- [Friction register](https://github.com/rookstudio/rook/blob/main/workspace/friction/INDEX.md): failure modes, fixes and recurrence-prevention checks.
-- [Rook quality gate](https://github.com/rookstudio/rook/blob/main/gate.sh) and [CI runs](https://github.com/rookstudio/rook/actions).
-- [rain-core audit](https://github.com/Hoxiee/rain-core/blob/main/AUDIT.md), [credits](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md) and [CI runs](https://github.com/Hoxiee/rain-core/actions).
+A Rook release check passed even though the archived launcher failed to load its modules. The smoke test had exercised a different path from the package users would install. The gate now installs the archived build and checks that its modules load. The publishing script separately enforces signatures for releases that require them. The failure record also lists the remaining end-to-end check for the official trust configuration. [Failure record](https://github.com/rookstudio/rook/blob/main/workspace/friction/ledger/FR-0022-release-gate-loaded-no-modules.md) · [Release gate](https://github.com/rookstudio/rook/blob/main/gate.sh)
 
-## Evidence and limitations
-
-- A Git commit establishes repository history; it does not establish how much code was typed manually, whether an agent participated or whether a particular author independently understands every line.
-- A test in source is not a successful test run. A green build is not an end-to-end product guarantee. Live verification, automated verification and unverified support should remain distinct.
-- Upstream and donor implementations are credited in the projects that use them. Integration and maintenance are distinct from authorship of the original algorithms.
-- Earlier repositories demonstrate prior technical work, but no claim is made that every historical commit is AI-free based only on its timestamp. See [history](HISTORY.md) for dated artifacts.
-
-## Engineering trade-offs
-
-Reusable contracts and mechanisms can reduce the cost of future integrations, but they also create maintenance and coordination costs. Prefer a closed set of primitives when it is sufficient; add specialized behavior when it is not. Rook's contract stabilization, recipe migration and consolidation of per-game repositories are concrete places to examine these decisions.
-
-The current Rook SDK is experimental for third-party use, and executable modules are not sandboxed. RainClash depends on upstream components and requires platform-specific and protocol-specific verification. These are ongoing engineering responsibilities, not guarantees solved by architecture or by AI.
+I record why a public contract changed and use API checks to catch unplanned changes. For upstream patches, I track the original revision and what I need to verify when updating the base. [Rook decisions](https://github.com/rookstudio/rook-core/tree/main/docs/adr) · [Contract rules](https://github.com/rookstudio/rook-core/blob/main/docs/canon.md) · [rain-core credits](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md)

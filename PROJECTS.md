@@ -1,42 +1,45 @@
 # Project index
 
-[Back to profile](README.md) · [Technical history](HISTORY.md)
+[Back to profile](README.md) · [Engineering decisions](ENGINEERING.md) · [Technical history](HISTORY.md)
 
-A curated index of relevant public engineering work. This is not an inventory of every fork, configuration, experiment or private repository. Follow current repository status, licenses and attribution for each project.
+## RainClash
 
-## Active product and platform work
+A proxy client for Android, Windows, macOS and Linux. [App website](https://rainclash.app) · [Stable releases](https://github.com/Hoxiee/RainClash/releases)
 
-| Repository | Role in the system |
+| Repository | What you’ll find |
 | --- | --- |
-| [rook](https://github.com/rookstudio/rook) | Platform host, kernel implementation, daemon, CLI, desktop shell and module SDK |
-| [rook-core](https://github.com/rookstudio/rook-core) | Core contracts, ABI, vocabulary and conformance host |
-| [rook-games](https://github.com/rookstudio/rook-games) | Specialized first-party compiled game integrations |
-| [rook-modules](https://github.com/rookstudio/rook-modules) | Account providers, Steam, library, netplay, Discord and data-driven game families |
-| [rook-registry](https://github.com/rookstudio/rook-registry) | Signed registry index and package-distribution metadata |
-| [ReLib](https://github.com/rookstudio/ReLib) | Standalone Minecraft Java library |
-| [RainClash](https://github.com/Hoxiee/RainClash) | Cross-platform proxy client, built on existing open-source components |
-| [rain-core](https://github.com/Hoxiee/rain-core) | Downstream mihomo patch stack and verification infrastructure |
-| [rainclash-site](https://github.com/Hoxiee/rainclash-site) | RainClash website |
+| [RainClash](https://github.com/Hoxiee/RainClash) | Flutter client, platform integration and release packaging. [Development](https://github.com/Hoxiee/RainClash/tree/dev) · [0.1 maintenance](https://github.com/Hoxiee/RainClash/tree/release/0.1) |
+| [rain-core](https://github.com/Hoxiee/rain-core) | Patches against mihomo, provenance and verification. [Core audit](https://github.com/Hoxiee/rain-core/blob/main/AUDIT.md) · [Upstream credits](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md) |
+| [rainclash-site](https://github.com/Hoxiee/rainclash-site) | Public site and release downloads |
+
+## Rook
+
+A local-first launcher and mod manager. [Releases](https://github.com/rookstudio/rook/releases) · [Support status](https://github.com/rookstudio/rook/blob/main/STATUS.md) · [Support by game](https://github.com/rookstudio/rook/blob/main/docs/support-matrix.md)
+
+| Repository | What you’ll find |
+| --- | --- |
+| [rook](https://github.com/rookstudio/rook) | Launcher, CLI, daemon, desktop shell and module host. [Architecture](https://github.com/rookstudio/rook/blob/main/docs/architecture.md) · [Module SDK](https://github.com/rookstudio/rook/blob/main/docs/module-sdk.md) |
+| [rook-core](https://github.com/rookstudio/rook-core) | Shared module contracts and conformance tooling |
+| [rook-games](https://github.com/rookstudio/rook-games) | Compiled integrations for games with their own behavior |
+| [rook-modules](https://github.com/rookstudio/rook-modules) | Shared features such as accounts, Steam and netplay, plus data packs for game families |
+| [rook-registry](https://github.com/rookstudio/rook-registry) | Signed index and metadata for distributing packages |
+| [ReLib](https://github.com/rookstudio/ReLib) | .NET packages for Minecraft Java authentication, installation, mod loaders and launch |
 
 ## Libraries and tools
 
-| Repository | Focus |
+| Project | What you’ll find |
 | --- | --- |
-| [Respect.CommandLine](https://github.com/Hoxiee/Respect.CommandLine) | .NET CLI parsing, command contracts and execution |
-| [yaptt](https://github.com/Hoxiee/yaptt) | Linux/Wayland push-to-talk; independent utility |
+| [Respect.CommandLine](https://github.com/Hoxiee/Respect.CommandLine) | .NET CLI library with command routing, structured output and shell completion. [Parser](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/src/Respect.CommandLine/Parsing/ArgumentParser.cs) · [Conformance tests](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/tests/Respect.CommandLine.Conformance.Tests/Robustness.cs) |
+| [yaptt](https://github.com/Hoxiee/yaptt) | System-wide push-to-talk for Wayland, with a settings app and Waybar integration. [Releases](https://github.com/Hoxiee/yaptt/releases) |
+| [Yasb Fluent Onyx Theme](https://github.com/Hoxiee/Yasb-Fluent-Onyx-Theme) | Dark Fluent theme for the Windows status bar |
 
-## Historical engineering work
+## Earlier projects
 
-| Repository | Focus |
+| Project | What you’ll find |
 | --- | --- |
-| [Anow-old](https://github.com/Hoxiee/Anow-old) | Early data-driven game and mod system |
-| [Anow](https://github.com/Hoxiee/Anow) | Follow-up game and archive-based mod packaging experiment |
-| [KDebugger](https://github.com/Hoxiee/KDebugger) | Unity runtime/debug tooling |
-| [HOxxConsole](https://github.com/Hoxiee/HOxxConsole) | Unity console and command DSL; public import in 2026 |
-| [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) | Shared Unity and C# infrastructure |
-| [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) | Task scheduling and Unity PlayerLoop; archived |
-| [NanoTween](https://github.com/Hoxiee/NanoTween) | Generic tweening and pooling |
-| [Ni-Extensions](https://github.com/Hoxiee/Ni-Extensions) | C# and Unity extensions |
-| [Ni-PlayerPrefs](https://github.com/Hoxiee/Ni-PlayerPrefs) | Unity persistence helpers |
-
-Historical means included for evidence of technical progression, not necessarily maintained, supported or suitable for new production projects.
+| [Anow-old](https://github.com/Hoxiee/Anow-old) · [Anow](https://github.com/Hoxiee/Anow) | Unity game prototypes with data-driven content and archive-based mods |
+| [KDebugger](https://github.com/Hoxiee/KDebugger) | Unity runtime inspection and profiling |
+| [HOxxConsole](https://github.com/Hoxiee/HOxxConsole) | Unity developer console with its own command language |
+| [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) · [Ni-Extensions](https://github.com/Hoxiee/Ni-Extensions) · [Ni-PlayerPrefs](https://github.com/Hoxiee/Ni-PlayerPrefs) | Shared C# and Unity utilities, including memory helpers and persistence |
+| [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) | Unity PlayerLoop scheduler (archived) |
+| [NanoTween](https://github.com/Hoxiee/NanoTween) | Generic tweening library with optional pooling |

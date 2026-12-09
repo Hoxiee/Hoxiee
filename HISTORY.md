@@ -2,6 +2,8 @@
 
 [Back to profile](README.md) · [Project index](PROJECTS.md) · [Engineering decisions](ENGINEERING.md)
 
+I built Unity games and developer tools before I started using AI coding agents. The dated Anow and KDebugger examples below trace that early work from game content to runtime tooling.
+
 ## 2026 · Shipping and maintaining open-source products
 
 RainClash brought release maintenance into my workflow. It ships across four operating systems, with a stable maintenance branch alongside development of the next version. Rook brought a different scope decision. I made the Linux CLI the primary release target while the core workflows and SDK evolve, with broader desktop support planned as the product direction stabilizes. [RainClash releases](https://github.com/Hoxiee/RainClash/releases) · [Rook support status](https://github.com/rookstudio/rook/blob/main/STATUS.md)

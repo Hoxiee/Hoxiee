@@ -44,13 +44,11 @@ Cross-platform proxy client for Android, Windows, macOS and Linux. Flutter UI, m
 | --- | --- |
 | [Respect.CommandLine](https://github.com/Hoxiee/Respect.CommandLine) | Composable .NET CLI library: parsing, routing and shell completion |
 | [yaptt](https://github.com/Hoxiee/yaptt) | System-wide push-to-talk for Linux / Wayland |
-| [KDebugger](https://github.com/Hoxiee/KDebugger) | Unity runtime debugging, introspection and profiling |
-| [HOxxConsole](https://github.com/Hoxiee/HOxxConsole) | Unity developer console with a custom command DSL |
-| [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) | C# / Unity utilities, unsafe memory helpers and pooling |
+| [HOxxConsole](https://github.com/Hoxiee/HOxxConsole) | Unity developer console with a custom command DSL (on hold) |
 | [NanoTween](https://github.com/Hoxiee/NanoTween) | Generic tweening library with optional pooling |
-| [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) | Unity PlayerLoop and task scheduling (archived) |
-| [Anow](https://github.com/Hoxiee/Anow) / [Anow-old](https://github.com/Hoxiee/Anow-old) | Experimental data-driven Unity game and modding system |
 | [Yasb Fluent Onyx Theme](https://github.com/Hoxiee/Yasb-Fluent-Onyx-Theme) | Dark Fluent theme for the Windows status bar |
+
+**Archived Unity projects** · [Anow](https://github.com/Hoxiee/Anow) / [Anow-old](https://github.com/Hoxiee/Anow-old) · [KDebugger](https://github.com/Hoxiee/KDebugger) · [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) · [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) · [Technical history](HISTORY.md)
 
 ## 🔬 Engineering Highlights
 

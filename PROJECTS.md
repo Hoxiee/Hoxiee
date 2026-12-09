@@ -31,18 +31,20 @@ A local-first game launcher and mod manager with profiles, accounts and multipla
 | --- | --- |
 | [Respect.CommandLine](https://github.com/Hoxiee/Respect.CommandLine) | .NET CLI library with command routing, structured output and shell completion. [Parser](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/src/Respect.CommandLine/Parsing/ArgumentParser.cs) · [Conformance tests](https://github.com/Hoxiee/Respect.CommandLine/blob/592078ead1a78ce9e6d8c6fdae2446cb0abc5121/tests/Respect.CommandLine.Conformance.Tests/Robustness.cs) |
 | [yaptt](https://github.com/Hoxiee/yaptt) | System-wide push-to-talk for Wayland, with a settings app and Waybar integration. The move to one executable kept existing Waybar configs working. [v0.4.0](https://github.com/Hoxiee/yaptt/releases/tag/v0.4.0) |
+| [HOxxConsole](https://github.com/Hoxiee/HOxxConsole) | Unity developer console with its own command language (on hold) |
+| [NanoTween](https://github.com/Hoxiee/NanoTween) | Generic tweening library with optional pooling |
 | [Yasb Fluent Onyx Theme](https://github.com/Hoxiee/Yasb-Fluent-Onyx-Theme) | Dark Fluent theme for the Windows status bar |
 
-## Earlier projects
+## Archived Unity projects
 
 | Project | What you’ll find |
 | --- | --- |
 | [Anow-old](https://github.com/Hoxiee/Anow-old) · [Anow](https://github.com/Hoxiee/Anow) | Unity game prototypes with data-driven content and archive-based mods |
 | [KDebugger](https://github.com/Hoxiee/KDebugger) | Unity runtime inspection and profiling |
-| [HOxxConsole](https://github.com/Hoxiee/HOxxConsole) | Unity developer console with its own command language |
-| [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) · [Ni-Extensions](https://github.com/Hoxiee/Ni-Extensions) · [Ni-PlayerPrefs](https://github.com/Hoxiee/Ni-PlayerPrefs) | Shared C# and Unity utilities, including memory helpers and persistence |
-| [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) | Unity PlayerLoop scheduler (archived) |
-| [NanoTween](https://github.com/Hoxiee/NanoTween) | Generic tweening library with optional pooling |
+| [Ni-Essentials](https://github.com/Hoxiee/Ni-Essentials) | C# and Unity utilities, including memory helpers and pooling |
+| [Ni-Scheduling](https://github.com/Hoxiee/Ni-Scheduling) | Unity PlayerLoop scheduler |
+
+Related Unity utilities. [Ni-Extensions](https://github.com/Hoxiee/Ni-Extensions) · [Ni-PlayerPrefs](https://github.com/Hoxiee/Ni-PlayerPrefs)
 
 ## Stack
 
